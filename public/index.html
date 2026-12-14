@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sakshi’s 27th — You’re Invited</title>
+  <meta name="description" content="A private invitation to Sakshi’s 27th birthday celebration.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#12062b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff3d9a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-style='italic'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    // Opt into the anime.js motion layer unless the visitor prefers reduced motion.
+    // app.js removes this class again if js/motion.js fails to load.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('has-motion');
+  </script>
+  <link rel="modulepreload" href="/vendor/anime-4.5.0.esm.min.js">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <!-- Background photo wall (filled by app.js from PHOTOS in data.js) -->
+  <div class="photo-wall" id="photo-wall" aria-hidden="true"></div>
+  <div class="photo-veil" aria-hidden="true"></div>
+  <!-- Glowing colour blobs, twinkles and fireworks (animated by motion.js) -->
+  <div class="aurora" aria-hidden="true"><span class="blob blob--teal"></span><span class="blob blob--pink"></span><span class="blob blob--purple"></span><span class="blob blob--green"></span></div>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <!-- Scalloped velvet valance across the top -->
+  <div class="valance" aria-hidden="true"><span class="valance__rod"></span><span class="valance__drape"></span></div>
+
+  <!-- Tassel menu toggle (shown once unlocked) -->
+  <button class="tassel" id="tassel" type="button" aria-controls="curtain" aria-expanded="false" hidden>
+    <span class="tassel__cord" aria-hidden="true"></span>
+    <svg class="tassel__icon" viewBox="0 0 24 56" aria-hidden="true">
+      <defs>
+        <linearGradient id="tg" x1="0" x2="1">
+          <stop offset="0" stop-color="#ff3d9a"/><stop offset=".5" stop-color="#ffd6ec"/><stop offset="1" stop-color="#8b3dff"/>
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="6" r="5" fill="url(#tg)"/>
+      <rect x="8" y="10" width="8" height="5" rx="2" fill="url(#tg)"/>
+      <path d="M7 15h10l3 38H4z" fill="url(#tg)"/>
+      <g stroke="#6a1fd1" stroke-width=".7" opacity=".55">
+        <line x1="8" y1="18" x2="6" y2="52"/><line x1="10.5" y1="18" x2="9.5" y2="52"/><line x1="13.5" y1="18" x2="14.5" y2="52"/><line x1="16" y1="18" x2="18" y2="52"/>
+      </g>
+    </svg>
+    <span class="tassel__label" id="tassel-label">Menu</span>
+  </button>
+
+  <main id="main">
+    <!-- 1. Passcode gate -->
+    <section class="screen screen--gate" id="gate" aria-labelledby="gate-title">
+      <form class="gate-card" id="gate-form" action="javascript:void 0" novalidate>
+        <p class="eyebrow" id="gate-eyebrow">A private invitation</p>
+        <h1 class="script gate-card__title" id="gate-title">Sakshi’s 27th</h1>
+        <p class="gate-card__for" id="gate-for"></p>
+        <div class="divider" aria-hidden="true"><span></span></div>
+        <label class="gate-card__label" for="passcode">Enter your passcode</label>
+        <input class="gate-card__input" id="passcode" name="passcode" type="password"
+               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" required>
+        <p class="gate-card__error" id="gate-error" role="alert" aria-live="polite"></p>
+        <button class="btn" type="submit">Open invitation</button>
+      </form>
+    </section>
+
+    <!-- 2. Envelope -->
+    <section class="screen screen--invite" id="invite" aria-labelledby="invite-eyebrow" hidden>
+      <header class="invite-head">
+        <p class="eyebrow" id="invite-eyebrow"></p>
+        <p class="invite-head__hint" id="invite-hint"></p>
+      </header>
+
+      <div class="stage" id="stage">
+        <div class="envelope" id="envelope">
+          <span class="envelope__back" aria-hidden="true"></span>
+          <span class="envelope__flap" aria-hidden="true"></span>
+          <div class="envelope__card-clip">
+            <article class="invite-card" id="invite-card" aria-live="polite"><!-- filled by app.js --></article>
+          </div>
+          <span class="envelope__pocket" aria-hidden="true">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L50 58 L100 100" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 0 L50 58 L100 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+          </span>
+          <span class="seal" id="seal" aria-hidden="true"></span>
+          <button class="envelope__open" id="envelope-open" type="button" aria-expanded="false" aria-controls="invite-card">
+            <span class="visually-hidden">Open the invitation</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="invite-foot" id="invite-foot"></p>
+    </section>
+  </main>
+
+  <!-- 3. Curtain menu (drops when the tassel is pulled) -->
+  <div class="curtain" id="curtain" role="dialog" aria-modal="true" aria-labelledby="curtain-title" hidden>
+    <div class="curtain__inner">
+      <p class="curtain__dear" id="curtain-dear"></p>
+      <p class="eyebrow eyebrow--light" id="curtain-sub"></p>
+      <h2 class="script curtain__title" id="curtain-title">The Celebration</h2>
+      <div class="divider divider--light" aria-hidden="true"><span></span></div>
+      <div class="menu-cards" id="menu-cards"><!-- filled by app.js --></div>
+      <button class="curtain__hint" id="curtain-close" type="button">Pull the cord again to raise the curtain</button>
+    </div>
+  </div>
+
+  <!-- 4. Detail sheet (itinerary / countdown / places / note) -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet__card">
+      <button class="sheet__close" id="sheet-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="sheet__body" id="sheet-body"></div>
+    </div>
+  </dialog>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</body>
+</html>
