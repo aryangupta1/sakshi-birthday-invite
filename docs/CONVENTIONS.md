@@ -35,7 +35,8 @@ These describe the code as it currently exists. Follow them when changing it.
 
 - Decorative elements get `aria-hidden="true"`: photo wall, veil, aurora, sparkles, fireworks (`#fx`), valance, seal, sprig, icons and confetti. Particle layers also have `pointer-events: none`.
 - The gate input has a `<label>`. `#gate-error` is `role="alert"` with `aria-live="polite"`. The input auto-focuses only when the pointer isn't coarse, to avoid popping the phone keyboard.
-- `#envelope-open` is a real `<button>` covering the envelope, with visually hidden text and `aria-expanded` / `aria-controls`.
+- `#envelope-open` is a real `<button>` with visually hidden text (`#envelope-open-label`: "Open the invitation" / "Close the invitation") and `aria-expanded` / `aria-controls`. While sealed it covers the whole envelope. Once open it shrinks to the seal (`--seal` on `.envelope`), so the seal toggles the envelope.
+- Envelope transitions are direction-specific: the default rules time the **close** (card slides in, then the flap folds down at +.75 s), and the `.is-open` rules time the **open**. `.is-sealed` (overflow clip) is only re-added once a close has finished.
 - After opening, focus moves to `#invite-card-title` (`tabindex="-1"`).
 - The tassel is a `<button>` with `aria-controls="curtain"` and `aria-expanded`, and its label switches between Menu and Close.
 - The curtain is `role="dialog" aria-modal="true"`. While it's open, `#main` is `inert`, and focus moves to the first `.menu-card` after 1 s. That timer is cancelled if the curtain closes first. While closed, the curtain is `inert` and has `pointer-events: none`. It closes three ways: the tassel, the in-curtain `#curtain-close` button (needed for VoiceOver, because the tassel sits outside the modal), and Escape (unless a sheet is open). On close, focus returns to the tassel. The invite card is `inert` until the envelope is opened.
@@ -62,6 +63,7 @@ Run `npm run dev` and test in a desktop browser and in device emulation at **375
 
 **Envelope**
 - [ ] Envelope drops in, then floats; the seal glow pulses; the seal tilts on hover
+- [ ] Clicking the seal on an open envelope closes it (card slides in, flap folds, hint returns, no page scroll); clicking again re-opens and replays the reveal; rapid open/close/open ends cleanly
 - [ ] Tap: the seal spins with a burst, the flap flips, the card rises fully on screen (not clipped at the top), the sprig draws itself and the card contents spring in, fireworks and confetti go off, and the tassel nudges
 - [ ] Resize while open: the card stays in view (`--rise` recalculated)
 

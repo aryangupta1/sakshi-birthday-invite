@@ -226,15 +226,27 @@ export function gateOut(form) {
 
 // ── Envelope & invite card ───────────────────────────────────────────────────
 
-/** Called once after the invite card + curtain have been rendered. */
-export function prepareInvite() {
-  // Card contents start hidden; revealCard() brings them in after the envelope opens.
+/** Card contents start hidden; revealCard() brings them in each time the envelope opens. */
+function hideCardContents() {
   const panel = $('.invite-card__panel');
   utils.set([...panel.children], { opacity: 0 });
   utils.set('.invite-card__script span', { opacity: 0 });
   utils.set('.invite-card__sprig .fl', { scale: 0 });
   utils.set('.invite-card__sprig .lv > *', { opacity: 0 });
   utils.set(createDrawable('.invite-card__sprig .vine'), { draw: '0 0' });
+}
+
+/** Gentle bob of the sealed envelope + pulsing glow around the seal. */
+function startIdle() {
+  loops.idle?.pause();
+  loops.glow?.pause();
+  loops.idle = animate('#envelope', { y: [{ to: -10, duration: 1700 }, { to: 0, duration: 1700 }], rotate: [{ to: 0.8, duration: 1700 }, { to: 0, duration: 1700 }], ease: 'inOutSine', loop: true });
+  loops.glow = animate('.seal__glow', { scale: [1, 1.9], opacity: [0.85, 0], duration: 1600, loop: true, loopDelay: 500, ease: 'outQuad' });
+}
+
+/** Called once after the invite card + curtain have been rendered. */
+export function prepareInvite() {
+  hideCardContents();
   // Curtain title words get their own spans for the springy entrance.
   splitText('#curtain-title', { words: { class: 'w' } });
 }
@@ -249,9 +261,7 @@ export function envelopeIn() {
     .add('#seal', { scale: [0, 1], rotate: [-220, 0], duration: 1100, ease: 'outBack(2.2)' }, 750)
     .add('#invite-foot', { opacity: [0, 1], y: [12, 0], duration: 900, ease: 'outExpo' }, 1000);
   tl.then(() => {
-    if (document.querySelector('#invite.is-open')) return;
-    loops.idle = animate(env, { y: [{ to: -10, duration: 1700 }, { to: 0, duration: 1700 }], rotate: [{ to: 0.8, duration: 1700 }, { to: 0, duration: 1700 }], ease: 'inOutSine', loop: true });
-    loops.glow = animate('.seal__glow', { scale: [1, 1.9], opacity: [0.85, 0], duration: 1600, loop: true, loopDelay: 500, ease: 'outQuad' });
+    if (!document.querySelector('#invite.is-open')) startIdle();
   });
 }
 
@@ -275,7 +285,11 @@ function revealCard() {
     });
 }
 
+let openToken = 0;
+const stillOpen = (token) => token === openToken && document.querySelector('#invite.is-open');
+
 export function openEnvelope({ audience }) {
+  const token = ++openToken;
   loops.idle?.pause();
   loops.glow?.pause();
   utils.set('.seal__glow', { opacity: 0 });
@@ -289,8 +303,9 @@ export function openEnvelope({ audience }) {
   burst(s.left + s.width / 2, s.top + s.height / 2, { count: 22, radius: 110, size: 6, duration: 1000, host: '#confetti' });
 
   const isSakshi = audience === 'sakshi';
-  setTimeout(revealCard, 950);
+  setTimeout(() => { if (stillOpen(token)) revealCard(); }, 950);
   setTimeout(() => {
+    if (!stillOpen(token)) return;
     const W = window.innerWidth;
     const H = window.innerHeight;
     const shots = fw.paused ? 0 : (isSakshi ? 7 : 3); // skip if the curtain is already down
@@ -299,7 +314,24 @@ export function openEnvelope({ audience }) {
     }
     confetti(isSakshi ? 170 : 80, { x: W / 2, y: H * 0.35 });
   }, 1250);
-  setTimeout(() => startFireworks(isSakshi ? [2200, 4200] : [5500, 10000]), 4500);
+  setTimeout(() => { if (stillOpen(token)) startFireworks(isSakshi ? [2200, 4200] : [5500, 10000]); }, 4500);
+}
+
+/** Reverse of openEnvelope: seal spins back, hint returns, card contents reset for the next reveal. */
+export function closeEnvelope() {
+  const token = ++openToken;
+  loops.heart?.pause();
+  animate('#seal', {
+    scale: [{ to: 1.25, duration: 160, ease: 'outQuad' }, { to: 1, duration: 800, ease: 'outElastic(1, .4)' }],
+    rotate: { to: '-=360', duration: 1000, ease: 'outExpo' },
+  });
+  animate('.invite-head__hint', { opacity: 1, y: 0, duration: 600, delay: 1000, ease: 'outExpo' });
+  setTimeout(() => {
+    if (token !== openToken) return; // reopened meanwhile
+    hideCardContents();
+    utils.set('.seal__glow', { opacity: 1 });
+    startIdle();
+  }, 1700);
 }
 
 // ── Tassel & curtain ─────────────────────────────────────────────────────────

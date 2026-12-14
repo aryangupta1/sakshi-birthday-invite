@@ -20,7 +20,7 @@ URL /:slug ─▶ 1 Gate ─▶ 2 Envelope ─▶ (tap) card slides out ─▶ 3
 | # | Screen | Element | Entered by | Left by |
 |---|---|---|---|---|
 | 1 | Passcode gate | `section#gate` > `form#gate-form` | Default on load unless this slug is already unlocked | Valid passcode → `showInvite(slug)` |
-| 2 | Envelope | `section#invite` (`.screen--invite`) | `showInvite()` unhides it and the tassel | `button#envelope-open` → `openEnvelope()` adds `.is-open` (one-way) |
+| 2 | Envelope | `section#invite` (`.screen--invite`) | `showInvite()` unhides it and the tassel | `button#envelope-open` → `toggleEnvelope()`. `openEnvelope()` adds `.is-open` and removes `.is-sealed`. Once open the button shrinks to the seal, and clicking the seal runs `closeEnvelope()`: it removes `.is-open`, makes the card `inert`, returns focus, and re-adds `.is-sealed` after 1800 ms. |
 | 3 | Curtain menu | `div#curtain` (`role="dialog"`) | `button#tassel` or the card's `[data-action="open-curtain"]` button → `setCurtain(true)` | Tassel again, or Escape (when no sheet is open) |
 | 4 | Detail sheet | `dialog#sheet` | A `.menu-card[data-sheet]` click → `openSheet(id)` → `showModal()` | `#sheet-close`, backdrop click, native Escape |
 

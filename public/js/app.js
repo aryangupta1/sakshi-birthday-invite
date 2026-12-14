@@ -283,7 +283,7 @@ const SHEETS = {
 
 // ── Controllers ────────────────────────────────────────────────────────────
 
-const state = { slug: null, guest: null, curtainOpen: false, curtainTimer: 0 };
+const state = { slug: null, guest: null, curtainOpen: false, curtainTimer: 0, sealTimer: 0 };
 
 function currentSlug() {
   let path = location.pathname;
@@ -377,26 +377,52 @@ function watchCardSize() {
   cardObserver.observe($('#envelope'));
 }
 
+function toggleEnvelope() {
+  if ($('#invite').classList.contains('is-open')) closeEnvelope();
+  else openEnvelope();
+}
+
 function openEnvelope() {
   const screen = $('#invite');
   if (screen.classList.contains('is-open')) return;
+  clearTimeout(state.sealTimer);
   measureRise();
+  screen.classList.remove('is-sealed');
   screen.classList.add('is-open');
   $('#invite-card').inert = false;
   watchCardSize();
   $('#envelope-open').setAttribute('aria-expanded', 'true');
+  $('#envelope-open-label').textContent = 'Close the invitation';
   window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
   if (motion) {
     motion.openEnvelope({ audience: state.guest.audience });
     setTimeout(() => { if (!state.curtainOpen) motion.tasselNudge(); }, 3200);
   }
   setTimeout(() => {
+    if (!screen.classList.contains('is-open')) return; // closed again already
     $('#invite-card-title')?.focus({ preventScroll: true });
     if (!motion) {
       burstConfetti(state.guest.audience === 'sakshi' ? 140 : 60);
       $('#tassel').classList.add('is-attention');
     }
   }, reducedMotion() ? 0 : 1100);
+}
+
+/** Seal clicked while open: slide the card back in and fold the flap down. */
+function closeEnvelope() {
+  const screen = $('#invite');
+  if (!screen.classList.contains('is-open')) return;
+  screen.classList.remove('is-open');
+  $('#invite-card').inert = true;
+  const toggle = $('#envelope-open');
+  toggle.setAttribute('aria-expanded', 'false');
+  $('#envelope-open-label').textContent = 'Open the invitation';
+  toggle.focus({ preventScroll: true });
+  motion?.closeEnvelope();
+  clearTimeout(state.sealTimer);
+  state.sealTimer = setTimeout(() => {
+    if (!screen.classList.contains('is-open')) screen.classList.add('is-sealed');
+  }, reducedMotion() ? 0 : 1800);
 }
 
 function setCurtain(open) {
@@ -513,7 +539,7 @@ async function init() {
   if (slug && unlocked.includes(slug)) showInvite(slug);
   else setupGate(slug);
 
-  $('#envelope-open').addEventListener('click', openEnvelope);
+  $('#envelope-open').addEventListener('click', toggleEnvelope);
   $('#tassel').addEventListener('click', () => setCurtain(!state.curtainOpen));
   $('#sheet-close').addEventListener('click', () => $('#sheet').close());
 

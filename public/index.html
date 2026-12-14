@@ -69,7 +69,7 @@
     </section>
 
     <!-- 2. Envelope -->
-    <section class="screen screen--invite" id="invite" aria-labelledby="invite-eyebrow" hidden>
+    <section class="screen screen--invite is-sealed" id="invite" aria-labelledby="invite-eyebrow" hidden>
       <header class="invite-head">
         <p class="eyebrow" id="invite-eyebrow"></p>
         <p class="invite-head__hint" id="invite-hint"></p>
@@ -85,10 +85,11 @@
           <span class="envelope__pocket" aria-hidden="true">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L50 58 L100 100" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 0 L50 58 L100 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
           </span>
-          <span class="seal" id="seal" aria-hidden="true"></span>
+          <!-- Toggle: covers the whole envelope while sealed, shrinks to the seal once open (click seal to close) -->
           <button class="envelope__open" id="envelope-open" type="button" aria-expanded="false" aria-controls="invite-card">
-            <span class="visually-hidden">Open the invitation</span>
+            <span class="visually-hidden" id="envelope-open-label">Open the invitation</span>
           </button>
+          <span class="seal" id="seal" aria-hidden="true"></span>
         </div>
       </div>
 
