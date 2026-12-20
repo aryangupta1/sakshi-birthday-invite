@@ -3,7 +3,7 @@
 // See docs/CONTENT.md for how each field is used.
 //
 // Audiences:
-//   'guest'  – full weekend, written for friends (Rizu & Salin, Pamu)
+//   'guest'  – full weekend, written for friends (Rizu & Salin, Pamu, Isha, Nirjala, Nowra Family)
 //   'family' – Narrabeen Lakes picnic only (BJ Mama, Maiju, Noah & Myra)
 //   'sakshi' – full weekend, written to the birthday girl herself
 //
@@ -62,6 +62,42 @@ export const GUESTS = {
       body: [
         'Two days of fireworks, coastal walks and lagoon paddles to ring in the new year and Sakshi’s 27th — and you’re a big part of making it special.',
         'Pack your swimmers, a warm layer for midnight, and plenty of birthday energy.',
+      ],
+    },
+  },
+  isha: {
+    names: 'Isha',
+    audience: 'guest',
+    hash: '083e16200cec30', // isha
+    note: {
+      title: 'A note for you',
+      body: [
+        'New Year’s Eve fireworks, a coastal walk, a lagoon paddle and Sakshi’s 27th — we’d love for you to be there for all of it.',
+        'Pack your swimmers, a warm layer for midnight, and your loudest “Happy Birthday”.',
+      ],
+    },
+  },
+  nirjala: {
+    names: 'Nirjala',
+    audience: 'guest',
+    hash: '000e2d033dddaa', // Naresh
+    note: {
+      title: 'A note for you',
+      body: [
+        'Two days of fireworks, beaches and lagoon paddles to ring in the new year and Sakshi’s 27th — it wouldn’t be the same without you.',
+        'Bring your swimmers, a warm layer for midnight, and plenty of birthday energy.',
+      ],
+    },
+  },
+  nowrafamily: {
+    names: 'Nowra Family',
+    audience: 'guest',
+    hash: '09b105222cc1ed', // Nowra
+    note: {
+      title: 'A note for you all',
+      body: [
+        'New Year’s Eve on the Northern Beaches, fireworks at midnight and Sakshi’s 27th the very next day — we’d love to have you all with us.',
+        'Pack swimmers, warm layers for midnight, and get ready to celebrate.',
       ],
     },
   },

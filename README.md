@@ -22,6 +22,9 @@ Passcodes are case-insensitive, and spaces around them are ignored. Any valid pa
 |---|---|---|---|---|
 | `/rizu-salin` | Rizu & Salin | `guest` | `RajSalmanKhan` | Full weekend, 31 Dec – 1 Jan |
 | `/pamu` | Pamu | `guest` | `Pamu` | Full weekend |
+| `/isha` | Isha | `guest` | `isha` | Full weekend |
+| `/nirjala` | Nirjala | `guest` | `Naresh` | Full weekend |
+| `/nowrafamily` | Nowra Family | `guest` | `Nowra` | Full weekend (`/NowraFamily` also works) |
 | `/family` | BJ Mama, Maiju, Noah & Myra | `family` | `Sakshi2027` | Only the Narrabeen Lakes picnic & paddle, 1 Jan from 2:30 pm |
 | `/sakshi` | Sakshi (birthday girl) | `sakshi` | `BirthdayGirl27` | Full weekend, personalised tone, more fireworks and confetti |
 

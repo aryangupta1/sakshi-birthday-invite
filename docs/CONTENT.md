@@ -8,7 +8,7 @@ Each guest has one `audience`:
 
 | Audience | Who | Sees |
 |---|---|---|
-| `guest` | Friends (Rizu & Salin, Pamu) | Full weekend |
+| `guest` | Friends (Rizu & Salin, Pamu, Isha, Nirjala, Nowra Family) | Full weekend |
 | `family` | BJ Mama, Maiju, Noah & Myra | Only the 1 Jan Narrabeen Lakes picnic & paddle |
 | `sakshi` | The birthday girl | Full weekend, personalised and more excited tone |
 
